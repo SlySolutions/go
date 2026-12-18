@@ -3,7 +3,7 @@
 **Go on a small board against the computer, in the browser. With the rules explained, so you learn it as well.**
 One HTML file: no account, no cookies, no analytics, and nothing is sent to anyone. Installable as an app and works offline. Dutch and English.
 
-Live: not yet (it will run on **https://slysolutions.nl/go/**). Source: local for now, `SlySolutions/go` later.
+Live: **https://slysolutions.nl/go/** (since 18 December 2026). Source: https://github.com/SlySolutions/go
 
 *Nederlands: zie [README.nl.md](README.nl.md). Design decisions (Dutch): [docs/BESLISSINGEN.md](docs/BESLISSINGEN.md).*
 

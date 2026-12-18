@@ -3,7 +3,7 @@
 **Go op een klein bord tegen de computer, in de browser. Met uitleg, zodat je het ook leert.**
 Eén HTML-bestand: geen account, geen cookies, geen statistieken, en er wordt niets naar iemand verstuurd. Te installeren als app en werkt offline. Nederlands en Engels.
 
-Live: nog niet (komt op **https://slysolutions.nl/go/** als Sylvester het zegt). Broncode: lokaal, gaat naar `SlySolutions/go` op zijn woord.
+Live: **https://slysolutions.nl/go/** (sinds 18 december 2026). Broncode: https://github.com/SlySolutions/go
 
 *English: see [README.md](README.md). Ontwerpkeuzes: [docs/BESLISSINGEN.md](docs/BESLISSINGEN.md).*
 

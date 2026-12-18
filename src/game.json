@@ -3,7 +3,7 @@
   "brand": ["Sly", "Go"],
   "slug": "go",
   "site": "https://slysolutions.nl",
-  "repo": "",
+  "repo": "https://github.com/SlySolutions/go",
   "storage": "slygo_v1",
   "cache": "slygo-v1",
   "offline": true,
