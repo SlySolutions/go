@@ -1,0 +1,25 @@
+{
+  "name": "SlyGo",
+  "brand": ["Sly", "Go"],
+  "slug": "go",
+  "site": "https://slysolutions.nl",
+  "repo": "",
+  "storage": "slygo_v1",
+  "cache": "slygo-v1",
+  "offline": true,
+
+  "title": "SlyGo: Go op 9 x 9 tegen de computer, zonder dat er iets je browser verlaat",
+  "description": "Leer en speel Go op een klein bord tegen de computer: zes niveaus, uitleg, hints met winstkans, gebied schatten, analyse na afloop en SGF. Play Go on a small board against the computer. Alles draait in je browser: geen account, geen cookies, geen tracking.",
+  "about": "play Go on a small board against the computer, with an own engine (Monte Carlo tree search) that runs in the browser.",
+  "og_description": "Learn and play Go on a small board against the computer: six levels, the rules explained, hints with the chance to win, an estimate of the area and a review after the game. No account, no cookies, nothing leaves your browser.",
+  "og_alt": "SlyGo: a Go board of nine by nine with black and white stones, play Go against the computer without an account or tracking",
+  "manifest_description": "Play Go on a small board against the computer. Everything runs in your browser.",
+
+  "kit": {
+    "css": ["base", "play"],
+    "js": ["core", "share", "update", "sound", "worker", "clock", "hints", "history"]
+  },
+  "css": ["game.css"],
+  "body": "body.html",
+  "js": ["engine.js", "app.js"]
+}

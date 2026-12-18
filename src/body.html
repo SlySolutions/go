@@ -1,0 +1,108 @@
+  <section class="intro" id="top">
+    <div class="eyebrow" data-i18n="eyebrow"></div>
+    <h1 data-i18n="h1"></h1>
+    <p data-i18n="intro"></p>
+  </section>
+
+  <div class="layout">
+    <section class="play" aria-label="Bord" data-i18n-aria="boardLbl">
+      <div class="stage">
+        <div class="bar" id="barTop"><span class="mk"></span><span class="who"></span><span class="cap"></span><span class="clk num" hidden></span></div>
+        <div class="gob" id="gob">
+          <svg id="board" tabindex="0" role="grid" aria-label="Bord" data-i18n-aria="boardLbl"></svg>
+          <div class="veil" id="veil" hidden></div>
+        </div>
+        <div class="bar" id="barBot"><span class="mk"></span><span class="who"></span><span class="cap"></span><span class="clk num" hidden></span></div>
+        <div class="status" id="status" role="status" aria-live="polite"><span id="statusText"></span><span class="sub" id="statusSub"></span>
+          <button class="btn primary" id="bScoreOk" type="button" data-i18n="scoreOk" hidden></button>
+          <button class="btn" id="bResume" type="button" data-i18n="resume" hidden></button>
+          <button class="btn primary" id="bShare" type="button" data-i18n="shareRes" hidden></button></div>
+        <div class="acts">
+          <button class="btn" id="bUndo" type="button"><span>◀</span><i data-i18n="undo"></i></button>
+          <button class="btn" id="bPass" type="button"><span>⏸</span><i data-i18n="pass"></i></button>
+          <button class="btn" id="bHint" type="button"><span>?</span><i data-i18n="hintBtn"></i></button>
+          <button class="btn" id="bNew" type="button"><span>↻</span><i data-i18n="again"></i></button>
+        </div>
+        <div class="viewrow">
+          <button class="btn" id="bLearn" type="button" aria-pressed="false" data-i18n="learn"></button>
+          <button class="btn" id="bArea" type="button" aria-pressed="false" data-i18n="area"></button>
+          <button class="btn" id="bRedo" type="button" data-i18n="redo"></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="side">
+      <section class="card" id="cardNew">
+        <div class="head"><h2 data-i18n="newTitle"></h2><span class="eyebrow" id="lvName"></span></div>
+        <div class="fld" style="margin-top:0"><span class="l" data-i18n="opp"></span>
+          <div class="seg" id="segOpp"><button type="button" data-v="cpu" data-i18n="oppCpu"></button><button type="button" data-v="human" data-i18n="oppHuman"></button><button type="button" data-v="demo" data-i18n="oppDemo"></button></div></div>
+        <div id="lvWrap">
+          <div class="levels" id="levels" role="group" style="--lv:6"></div>
+          <p class="hint" id="lvDesc"></p>
+        </div>
+        <div class="fld" id="fldColor"><span class="l" data-i18n="color"></span>
+          <div class="seg" id="segColor"><button type="button" data-v="1" data-i18n="black"></button><button type="button" data-v="2" data-i18n="white"></button></div></div>
+        <div class="fld"><span class="l" data-i18n="size"></span>
+          <div class="seg" id="segSize"><button type="button" data-v="7">7</button><button type="button" data-v="9">9</button><button type="button" data-v="13">13</button></div></div>
+        <div class="fld"><label for="selHcp" data-i18n="hcp"></label><select id="selHcp"></select></div>
+        <div class="fld"><label for="selClock" data-i18n="clock"></label><select id="selClock"></select></div>
+        <div class="row" style="margin-top:12px"><button class="btn primary" id="bStart" type="button" data-i18n="newGame"></button></div>
+      </section>
+
+      <section class="card" id="cardHint">
+        <div class="head"><h2 data-i18n="hintTitle"></h2><span class="eyebrow" id="hintUsed"></span></div>
+        <label for="rngHint" class="hint" style="margin:0" data-i18n="hintHow"></label>
+        <input type="range" id="rngHint" min="1" max="3" step="1" value="1">
+        <div class="ticks" id="hintTicks" style="--ticks:3"><span data-i18n="hd1"></span><span data-i18n="hd2"></span><span data-i18n="hd3"></span></div>
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="bHint2" type="button" data-i18n="hintGo"></button><button class="btn" id="bHintOff" type="button" data-i18n="hintHide"></button></div>
+        <div class="hintout" id="hintOut" aria-live="polite"></div>
+      </section>
+
+      <section class="card" id="cardGame">
+        <div class="head"><h2 data-i18n="gameTitle"></h2><span class="eyebrow num" id="gameInfo"></span></div>
+        <div class="row">
+          <button class="btn" id="bResign" type="button" data-i18n="resign"></button>
+          <button class="btn" id="bReview" type="button" data-i18n="review"></button>
+        </div>
+        <div id="review" hidden>
+          <svg id="wrGraph" class="wrg" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <p class="hint" id="reviewNote"></p>
+          <div id="mistakes"></div>
+        </div>
+      </section>
+
+      <details class="card" id="cardRules" open>
+        <summary><h2 data-i18n="rulesTitle"></h2></summary>
+        <ol class="rules" id="rules"></ol>
+      </details>
+
+      <section class="card">
+        <div class="head"><h2 data-i18n="shareTitle"></h2></div>
+        <div class="row"><button class="btn primary" id="bLink" type="button" data-i18n="copyLink"></button><button class="btn" id="bSgf" type="button" data-i18n="sgfOut"></button><button class="btn" id="bSgfCopy" type="button" data-i18n="sgfCopy"></button></div>
+        <p class="hint" data-i18n="linkNote"></p>
+        <div class="fld"><label for="sgfIn" data-i18n="sgfIn"></label></div>
+        <textarea id="sgfIn" rows="3" spellcheck="false" placeholder="(;GM[1]SZ[9];B[ee];W[cc])"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn" id="bSgfLoad" type="button" data-i18n="sgfLoad"></button><label class="btn" for="sgfFile" data-i18n="sgfFile"></label><input type="file" id="sgfFile" accept=".sgf,text/plain" hidden></div>
+      </section>
+
+      <section class="card" id="cardStat">
+        <div class="head"><h2 data-i18n="statTitle"></h2><span class="eyebrow" id="statLv"></span></div>
+        <div class="stat" id="stat"></div>
+        <div class="row" style="margin-top:10px"><button class="btn" id="bStatReset" type="button" data-i18n="statReset"></button></div>
+      </section>
+
+      <details class="card" id="cardOpt">
+        <summary><h2 data-i18n="optTitle"></h2></summary>
+        <div class="fld" style="margin-top:0"><label for="oConfirm" data-i18n="oConfirm"></label><input type="checkbox" id="oConfirm"></div>
+        <p class="hint" data-i18n="oConfirmNote"></p>
+        <div class="fld"><label for="oCoords" data-i18n="oCoords"></label><input type="checkbox" id="oCoords"></div>
+        <div class="fld"><label for="oSound" data-i18n="oSound"></label><input type="checkbox" id="oSound"></div>
+        <p class="keys" data-i18n-html="keys"></p>
+      </details>
+
+      <section class="card nerdonly">
+        <div class="head"><h2>engine.log</h2><span class="eyebrow num" id="nps"></span></div>
+        <pre class="term" id="term"></pre>
+      </section>
+    </div>
+  </div>

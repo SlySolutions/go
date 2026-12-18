@@ -1,0 +1,73 @@
+/* ---- SlyGo: the board, the stones and the marks on them. Everything else comes from the kit ---- */
+:root{ --wood:#E2B76A; --wood-2:#D4A658; --gline:#5B4220; --stone-b:#1E2126; --stone-b2:#3A3F47; --stone-w:#F7F4EC; --stone-w2:#C9C3B6;
+       --atari:#C62F3F; --lib2:#B36B00; --terr-b:#1E2126; --terr-w:#FFFFFF; --wr-b:#22282F; }
+:root[data-theme="dark"]{ --wood:#9C7A44; --wood-2:#8A6A38; --gline:#2B1F0E; --stone-b:#0E1013; --stone-b2:#2A2E34; --stone-w:#ECE8DE; --stone-w2:#9E9788;
+       --atari:#FF6B7A; --lib2:#FFB066; --wr-b:#E7E9EC; }
+:root[data-theme="nerd"]{ --wood:#0F1512; --wood-2:#0F1512; --gline:#2F5A38; --stone-b:#9FE8A8; --stone-b2:#9FE8A8; --stone-w:#0A0E0C; --stone-w2:#FFB066;
+       --atari:#FF6B7A; --lib2:#FFE45B; --terr-b:#9FE8A8; --terr-w:#FFB066; --wr-b:#9FE8A8; }
+
+/* A board with a status line and two rows of buttons under it: the column is as wide as the height allows */
+.play{--bs:min(100%,calc(100vh - 330px));--bs:min(100%,calc(100dvh - 330px))}
+.gob{position:relative;aspect-ratio:1;border-radius:var(--radius);background:linear-gradient(135deg,var(--wood),var(--wood-2));box-shadow:var(--shadow);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+:root[data-theme="nerd"] .gob{border:1px solid var(--text-2)}
+#board{display:block;width:100%;height:100%;cursor:pointer}
+#board:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--radius)}
+#board .ln{stroke:var(--gline);stroke-width:.06;fill:none}
+#board .edge{stroke-width:.08}
+#board .star{fill:var(--gline)}
+#board .co{fill:var(--gline);font:700 .34px var(--font-mono);text-anchor:middle;dominant-baseline:central;opacity:.8}
+#board .st{stroke-width:.04}
+#board .st.b{fill:url(#gb);stroke:var(--stone-b)}
+#board .st.w{fill:url(#gw);stroke:var(--stone-w2)}
+:root[data-theme="nerd"] #board .st.b{fill:var(--stone-b);stroke:none}
+:root[data-theme="nerd"] #board .st.w{fill:var(--stone-w);stroke:var(--stone-w2);stroke-width:.09}
+#board .st.new{animation:drop .14s ease-out}
+@keyframes drop{from{opacity:.2}}
+#board .ghost{opacity:.5}
+#board .ghost.on{opacity:.75;animation:pulseg 1s ease-in-out infinite}
+@keyframes pulseg{50%{opacity:.4}}
+#board .last{fill:none;stroke-width:.07}
+#board .last.b{stroke:var(--stone-w)}#board .last.w{stroke:var(--stone-b)}
+:root[data-theme="nerd"] #board .last.b{stroke:var(--bg)}:root[data-theme="nerd"] #board .last.w{stroke:var(--stone-w2)}
+#board .dead{opacity:.38}
+#board .x{stroke-width:.08;stroke-linecap:round}
+#board .terr.b{fill:var(--terr-b)}#board .terr.w{fill:var(--terr-w)}
+#board .libdot{fill:var(--lib2)}#board .libdot.a{fill:var(--atari)}
+#board .ring{fill:none;stroke:var(--atari);stroke-width:.09}
+#board .libn{font:700 .4px var(--font-mono);text-anchor:middle;dominant-baseline:central}
+#board .libn.b{fill:var(--stone-w)}#board .libn.w{fill:var(--stone-b)}
+:root[data-theme="nerd"] #board .libn.b{fill:var(--bg)}:root[data-theme="nerd"] #board .libn.w{fill:var(--stone-w2)}
+#board .libn.a{fill:var(--atari)}
+#board .hint1{fill:var(--arr1);opacity:.28}
+#board .hmv{fill:var(--arr1);stroke:var(--bg);stroke-width:.04}
+#board .hmv.r2{fill:var(--alt2)}#board .hmv.r3{fill:var(--alt3)}
+#board .hmt{font:700 .36px var(--font-mono);fill:#fff;text-anchor:middle;dominant-baseline:central}
+#board .cur{fill:none;stroke:var(--focus);stroke-width:.07;stroke-dasharray:.15 .1}
+#board .bad{fill:none;stroke:var(--atari);stroke-width:.08}
+
+.bar .mk{width:20px;height:20px;flex:none;border-radius:50%;border:1px solid var(--line)}
+.bar .mk.b{background:var(--stone-b)}.bar .mk.w{background:var(--stone-w);border-color:var(--stone-w2)}
+.bar .cap{margin-right:auto}
+.viewrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.viewrow .btn{min-height:36px;padding:5px 6px;font-size:.76rem;border-radius:12px}
+.viewrow .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+:root[data-theme="nerd"] .viewrow .btn{border-radius:2px}
+.lv .mk{display:block;width:26px;height:26px;margin:2px auto 3px}
+.lv .mk svg{display:block;width:100%;height:100%}
+.lv .mk circle{fill:var(--text-2)}
+.lv[aria-pressed="true"] .mk circle{fill:var(--accent)}
+#lvDesc{min-height:3.6em}
+.wrg{display:block;width:100%;height:90px;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+:root[data-theme="nerd"] .wrg{border-radius:2px}
+.wrg .half{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
+.wrg .wr{fill:none;stroke:var(--wr-b);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.wrg .wra{fill:var(--wr-b);opacity:.12}
+.wrg .now{stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+.mist{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line);font-size:.84rem;cursor:pointer}
+.mist:first-child{border-top:0}
+.mist b{font-family:var(--font-mono);min-width:3.4em}
+.mist small{margin-left:auto;font-family:var(--font-mono);color:var(--bad)}
+textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 8px;font-family:var(--font-mono);font-size:.76rem;resize:vertical;color:var(--text)}
+:root[data-theme="nerd"] textarea{border-radius:2px}
+label.btn{display:inline-flex;align-items:center}
+.status{flex-wrap:wrap}
